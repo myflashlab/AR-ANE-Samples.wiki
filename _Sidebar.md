@@ -7,4 +7,5 @@
 5. [AR Initial Settings](https://github.com/myflashlab/AR-ANE-Samples/wiki/A.5.-AR-Initial-Settings)
 6. [JS Communication With AIR](https://github.com/myflashlab/AR-ANE-Samples/wiki/A.6.-JS-Communication-WIth-AIR)
 7. [AR Screen Captures](https://github.com/myflashlab/AR-ANE-Samples/wiki/A.7.-AR-Screen-Captures)
-8. [Where to go from here?](https://github.com/myflashlab/AR-ANE-Samples/wiki/A.8.-Where-to-go-from-here)
+8. [Step by Step Through Initializing](https://github.com/myflashlab/AR-ANE-Samples/wiki/A.8.-Step-by-Step-Through-Initializing)
+9. [Where to go from here?](https://github.com/myflashlab/AR-ANE-Samples/wiki/A.9.-Where-to-go-from-here)
