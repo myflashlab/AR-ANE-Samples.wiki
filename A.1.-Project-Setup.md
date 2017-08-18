@@ -9,6 +9,21 @@ If you are planning to use AR technology in your next AIR application, you need 
 
 You need to make the following changes to your project's .xml manifest file:
 
+### Assets ###
+
+You can store your AR html/js files as assets in your application, i.e in the ```File.applicationDirectory``` location. However, you can load AR worlds through http addresses or ```File.documentsDirectory``` too.
+
+*Hint: if you are using ```File.documentsDirectory``` on Android, you need to ask for ExternalStorage permission.*
+
+Besides the AR html/js files, you also need to package the following assets when including the Wikitude SDK on Android:
+
+* architect.js
+* exit.png
+* sdk_logo-1.png
+* wikitude_icon.png
+
+You can check out the demo project assets [here](https://github.com/myflashlab/AR-ANE-Samples/tree/master/AIR/assets).
+
 ### Manifest setup ###
 
 ```xml

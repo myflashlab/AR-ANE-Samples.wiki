@@ -26,14 +26,24 @@ private function checkPermissions():void
 			return;
 		}
 		
-		// location request on iOS happens inside the AR ANE. you don't need to ask for it before running the AR
-		if(AR.os == AR.IOS || _permissionANE.check(PermissionCheck.SOURCE_LOCATION) == PermissionCheck.PERMISSION_GRANTED)
+		if(AR.os == AR.ANDROID && _permissionANE.check(PermissionCheck.SOURCE_LOCATION) == PermissionCheck.PERMISSION_GRANTED)
+		{
+			onLocationRequestResult(PermissionCheck.PERMISSION_GRANTED);
+		}
+		else if(AR.os == AR.IOS && _permissionANE.check(PermissionCheck.SOURCE_LOCATION_WHEN_IN_USE) == PermissionCheck.PERMISSION_GRANTED)
 		{
 			onLocationRequestResult(PermissionCheck.PERMISSION_GRANTED);
 		}
 		else
 		{
-			_permissionANE.request(PermissionCheck.SOURCE_LOCATION, onLocationRequestResult);
+			if(AR.os == AR.ANDROID)
+			{
+				_permissionANE.request(PermissionCheck.SOURCE_LOCATION, onLocationRequestResult);
+			}
+			else if(AR.os == AR.IOS)
+			{
+				_permissionANE.request(PermissionCheck.SOURCE_LOCATION_WHEN_IN_USE, onLocationRequestResult);
+			}
 		}
 	}
 	
