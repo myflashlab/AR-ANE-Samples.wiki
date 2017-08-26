@@ -12,6 +12,7 @@ To give you an outline of the tasks you should do, follow these steps. Then we w
 4. use ```AR.launchAR``` to open the AR window with your specified html world
 
 ##Step 0##
+
 Does your app have the required permissions? When dealing with Augmented Reality, you have to have camera permission for sure but depending on what type of AR experience you are planning to develop for your app, you may also need GPS permissions. Before you launch your AR window, you must use the [PermissionCheck ANE](https://github.com/myflashlab/PermissionCheck-ANE/) to ask for the required permissions. The following example shows you how to ask for camera and then the GPS permissions:
 
 ```actionscript
@@ -70,6 +71,7 @@ function onLocationRequestResult($state:int):void
 ``` 
 
 ##Step 1##
+
 The first step is to initialize the ANE by passing the Android and iOS SDK keys you have [received from Wikitude](http://www.wikitude.com/developer/licenses).
 
 ```actionscript
@@ -85,6 +87,7 @@ AR.listener.addEventListener(ArEvents.SCREENSHOT_RESULT, onScreenshotresult);
 After you initialized the ANE, it's time to add the listeners for all the different events that the ANE might dispatch.
 
 ##Step 2##
+
 The second step is to use the ANE to check if the features you need for your AR experience is supported on the current running device or not. If it's not, you must tell your so without running the AR window. This will prevent a poor experience for your user to avoid seeing errors in runtime. This is also useful so you can maybe disable some of your AR experience based on what features are not supported on your user's device.
 
 ```actionscript
@@ -111,6 +114,7 @@ function onCheckResult($status:int, $msg:String):void
 the ```$msg``` variable will tell you what features have not been supported by the device.
 
 ##Step 3##
+
 You're almost there, before you can launch your AR experience, you need to set the camera initial configuration. You can do this by creating an object from the ```Config``` class like this: ```var _arSettings:Config = new Config();```. Then, use the instance to set your configuration. Some of the settings are the same on both platform but some of them are specific to each platform.
 
 ```actionscript
@@ -144,12 +148,13 @@ AR.config(_arSettings);
 ```
 
 ##Step 4##
+
 The final step is to launch your AR experience. you can load the AR from your app assets or from the documents directory or even from an url.
 
 **Hint:** If you are loading the AR from File.documentsDirectory on Android, make sure you have already asked users for the storage access.
 
 ```actionscript
-AR.launchAR(ARWorld/index.html");
+AR.launchAR("ARWorld/index.html");
 ```
 
 If you have finished building a cool AR app with Adobe AIR, we'd be happy to see it :)
