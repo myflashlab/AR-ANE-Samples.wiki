@@ -2,10 +2,13 @@
 
 Based on how your app works, you may need the AR experience to initiate in different modes. For example, you may need to use the front camera at the beginning of your experience. Or maybe you need to set the camera resolution at a specific value or many other configurations. The best place to do that is before running the AR experience. 
 
-**NOTICE: This documentations is NOT complete. More updates, soon...**
-
 ```actionscript
 var _arSettings:Config = new Config();
+
+// common settings on both platforms
+_arSettings.camFocusMode = CameraFocusMode.CONTINUOUS;
+_arSettings.camPosition = CameraPosition.BACK;
+_arSettings.camResolution = CameraResolution.SD_640x480;
 
 // for best performance, you must activated only the AR features which you will use.
 _arSettings.hasGeo = true;
@@ -16,16 +19,17 @@ _arSettings.hasObject = true;
 if(AR.os == AR.ANDROID)
 {
 	// Android specific settings
+	_arSettings.android.cam2Enabled = false;
 	_arSettings.android.fullscreenMode = true;
+	_arSettings.android.camFocusDistanceAndroid = 1;
 }
 else if(AR.os == AR.IOS)
 {
 	// iOS specific settings
-	
-	// you should create a close button in your html view.
-	// This property will be removed in the final release.
-	// We have put it here for the iOS side only so you can close the AR camera easily.
-	_arSettings.btnExit = File.applicationDirectory.resolvePath("exit.png");
+	_arSettings.ios.camFocusDistance = -1.0;
+	_arSettings.ios.camFocusRange = FocusRange.NONE;
+	_arSettings.ios.framerate = 30;
+	_arSettings.ios.excludeBinnedVideo = true;
 }
 
 AR.config(_arSettings);
