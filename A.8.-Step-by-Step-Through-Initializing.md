@@ -16,30 +16,28 @@ To give you an outline of the tasks you should do, follow these steps. Then we w
 Does your app have the required permissions? When dealing with Augmented Reality, you have to have camera permission for sure but depending on what type of AR experience you are planning to develop for your app, you may also need GPS permissions. Before you launch your AR window, you must use the [PermissionCheck ANE](https://github.com/myflashlab/PermissionCheck-ANE/) to ask for the required permissions. The following example shows you how to ask for camera and then the GPS permissions:
 
 ```actionscript
-var _permissionANE:PermissionCheck = new PermissionCheck();
-
-if(_permissionANE.check(PermissionCheck.SOURCE_CAMERA) == PermissionCheck.PERMISSION_GRANTED)
+if(PermissionCheck.check(PermissionCheck.SOURCE_CAMERA) == PermissionCheck.PERMISSION_GRANTED)
 {
 	onCameraRequestResult(PermissionCheck.PERMISSION_GRANTED);
 }
 else
 {
-	_permissionANE.request(PermissionCheck.SOURCE_CAMERA, onCameraRequestResult);
+	PermissionCheck.request(PermissionCheck.SOURCE_CAMERA, onCameraRequestResult);
 }
 
-function onCameraRequestResult($state:int):void
+function onCameraRequestResult($obj:Object):void
 {
-	if($state != PermissionCheck.PERMISSION_GRANTED)
+	if($obj.state != PermissionCheck.PERMISSION_GRANTED)
 	{
 		trace("AR ANE needs Camera access to work properly");
 		return;
 	}
 	
-	if(AR.os == AR.ANDROID && _permissionANE.check(PermissionCheck.SOURCE_LOCATION) == PermissionCheck.PERMISSION_GRANTED)
+	if(AR.os == AR.ANDROID && PermissionCheck.check(PermissionCheck.SOURCE_LOCATION) == PermissionCheck.PERMISSION_GRANTED)
 	{
 		onLocationRequestResult(PermissionCheck.PERMISSION_GRANTED);
 	}
-	else if(AR.os == AR.IOS && _permissionANE.check(PermissionCheck.SOURCE_LOCATION_WHEN_IN_USE) == PermissionCheck.PERMISSION_GRANTED)
+	else if(AR.os == AR.IOS && PermissionCheck.check(PermissionCheck.SOURCE_LOCATION_WHEN_IN_USE) == PermissionCheck.PERMISSION_GRANTED)
 	{
 		onLocationRequestResult(PermissionCheck.PERMISSION_GRANTED);
 	}
@@ -47,18 +45,18 @@ function onCameraRequestResult($state:int):void
 	{
 		if(AR.os == AR.ANDROID)
 		{
-			_permissionANE.request(PermissionCheck.SOURCE_LOCATION, onLocationRequestResult);
+			PermissionCheck.request(PermissionCheck.SOURCE_LOCATION, onLocationRequestResult);
 		}
 		else if(AR.os == AR.IOS)
 		{
-			_permissionANE.request(PermissionCheck.SOURCE_LOCATION_WHEN_IN_USE, onLocationRequestResult);
+			PermissionCheck.request(PermissionCheck.SOURCE_LOCATION_WHEN_IN_USE, onLocationRequestResult);
 		}
 	}
 }
 
-function onLocationRequestResult($state:int):void
+function onLocationRequestResult($obj:Object):void
 {
-	if($state != PermissionCheck.PERMISSION_GRANTED)
+	if($obj.state != PermissionCheck.PERMISSION_GRANTED)
 	{
 		trace("AR ANE needs Location access to work properly");
 		return;

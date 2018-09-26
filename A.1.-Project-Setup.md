@@ -1,10 +1,10 @@
 ## Project Setup ##
 
-If you are planning to use AR technology in your next AIR application, you need to use AIR SDK 29+.
+If you are planning to use AR technology in your next AIR application, you need to use AIR SDK 30+.
 
 * iOS 9.0+
 * Android 19+
-* AIR 29+
+* AIR 30+
 * swf-version 37+
 
 You need to make the following changes to your project's .xml manifest file:
@@ -13,7 +13,7 @@ You need to make the following changes to your project's .xml manifest file:
 
 You can store your AR html/js files as assets in your application, i.e in the ```File.applicationDirectory``` location. However, you can load AR worlds through http addresses or ```File.documentsDirectory``` too.
 
-*Hint: if you are using ```File.documentsDirectory``` on Android, you need to ask for ExternalStorage permission.*
+*Hint: if you are using ```File.documentsDirectory``` on Android, you need to ask for ExternalStorage permission using our [PermissionCheck ANE](https://www.myflashlabs.com/product/native-access-permission-check-settings-menu-air-native-extension/).*
 
 Besides the AR html/js files, you also need to package the following assets when including the Wikitude SDK on Android:
 
@@ -34,7 +34,7 @@ You can check out the demo project assets [here](https://github.com/myflashlab/A
 <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 <uses-permission android:name="android.permission.ACCESS_GPS" />
 <uses-permission android:name="android.permission.CAMERA" />
-<uses-sdk android:targetSdkVersion="23"/>
+<uses-sdk android:targetSdkVersion="26"/>
 
 <!-- Tell the system this app requires OpenGL ES 2.0. -->
 <uses-feature android:glEsVersion="0x00020000" android:required="true" />
@@ -106,8 +106,7 @@ You can check out the demo project assets [here](https://github.com/myflashlab/A
 -->
 <extensionID>com.myflashlab.air.extensions.permissionCheck</extensionID>
 
-<!-- download the dependency ANEs from https://github.com/myflashlab/common-dependencies-ANE -->
-<extensionID>com.myflashlab.air.extensions.dependency.androidSupport</extensionID>
+<!-- dependency ANEs https://github.com/myflashlab/common-dependencies-ANE -->
 <extensionID>com.myflashlab.air.extensions.dependency.overrideAir</extensionID>
 ```
 
