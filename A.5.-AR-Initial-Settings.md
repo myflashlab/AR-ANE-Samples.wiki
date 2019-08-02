@@ -16,14 +16,14 @@ _arSettings.hasInstant = true;
 _arSettings.hasIR = true;
 _arSettings.hasObject = true;
 
-if(AR.os == AR.ANDROID)
+if(OverrideAir.os == OverrideAir.ANDROID)
 {
 	// Android specific settings
 	_arSettings.android.cam2Enabled = false;
 	_arSettings.android.fullscreenMode = true;
 	_arSettings.android.camFocusDistanceAndroid = 1;
 }
-else if(AR.os == AR.IOS)
+else if(OverrideAir.os == OverrideAir.IOS)
 {
 	// iOS specific settings
 	_arSettings.ios.camFocusDistance = -1.0;

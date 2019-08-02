@@ -26,21 +26,21 @@ private function checkPermissions():void
 			return;
 		}
 		
-		if(AR.os == AR.ANDROID && PermissionCheck.check(PermissionCheck.SOURCE_LOCATION) == PermissionCheck.PERMISSION_GRANTED)
+		if(OverrideAir.os == OverrideAir.ANDROID && PermissionCheck.check(PermissionCheck.SOURCE_LOCATION) == PermissionCheck.PERMISSION_GRANTED)
 		{
 			onLocationRequestResult(PermissionCheck.PERMISSION_GRANTED);
 		}
-		else if(AR.os == AR.IOS && PermissionCheck.check(PermissionCheck.SOURCE_LOCATION_WHEN_IN_USE) == PermissionCheck.PERMISSION_GRANTED)
+		else if(OverrideAir.os == OverrideAir.IOS && PermissionCheck.check(PermissionCheck.SOURCE_LOCATION_WHEN_IN_USE) == PermissionCheck.PERMISSION_GRANTED)
 		{
 			onLocationRequestResult(PermissionCheck.PERMISSION_GRANTED);
 		}
 		else
 		{
-			if(AR.os == AR.ANDROID)
+			if(OverrideAir.os == OverrideAir.ANDROID)
 			{
 				PermissionCheck.request(PermissionCheck.SOURCE_LOCATION, onLocationRequestResult);
 			}
-			else if(AR.os == AR.IOS)
+			else if(OverrideAir.os == OverrideAir.IOS)
 			{
 				PermissionCheck.request(PermissionCheck.SOURCE_LOCATION_WHEN_IN_USE, onLocationRequestResult);
 			}

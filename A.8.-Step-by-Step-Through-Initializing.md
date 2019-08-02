@@ -33,21 +33,21 @@ function onCameraRequestResult($obj:Object):void
 		return;
 	}
 	
-	if(AR.os == AR.ANDROID && PermissionCheck.check(PermissionCheck.SOURCE_LOCATION) == PermissionCheck.PERMISSION_GRANTED)
+	if(OverrideAir.os == OverrideAir.ANDROID && PermissionCheck.check(PermissionCheck.SOURCE_LOCATION) == PermissionCheck.PERMISSION_GRANTED)
 	{
 		onLocationRequestResult(PermissionCheck.PERMISSION_GRANTED);
 	}
-	else if(AR.os == AR.IOS && PermissionCheck.check(PermissionCheck.SOURCE_LOCATION_WHEN_IN_USE) == PermissionCheck.PERMISSION_GRANTED)
+	else if(OverrideAir.os == OverrideAir.IOS && PermissionCheck.check(PermissionCheck.SOURCE_LOCATION_WHEN_IN_USE) == PermissionCheck.PERMISSION_GRANTED)
 	{
 		onLocationRequestResult(PermissionCheck.PERMISSION_GRANTED);
 	}
 	else
 	{
-		if(AR.os == AR.ANDROID)
+		if(OverrideAir.os == OverrideAir.ANDROID)
 		{
 			PermissionCheck.request(PermissionCheck.SOURCE_LOCATION, onLocationRequestResult);
 		}
-		else if(AR.os == AR.IOS)
+		else if(OverrideAir.os == OverrideAir.IOS)
 		{
 			PermissionCheck.request(PermissionCheck.SOURCE_LOCATION_WHEN_IN_USE, onLocationRequestResult);
 		}
@@ -126,14 +126,14 @@ _arSettings.hasInstant = true;
 _arSettings.hasIR = true;
 _arSettings.hasObject = true;
 
-if(AR.os == AR.ANDROID)
+if(OverrideAir.os == OverrideAir.ANDROID)
 {
 	// Android specific settings
 	_arSettings.android.cam2Enabled = false;
 	_arSettings.android.fullscreenMode = true;
 	_arSettings.android.camFocusDistanceAndroid = 1;
 }
-else if(AR.os == AR.IOS)
+else if(OverrideAir.os == OverrideAir.IOS)
 {
 	// iOS specific settings
 	_arSettings.ios.camFocusDistance = -1.0;

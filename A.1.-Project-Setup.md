@@ -2,7 +2,7 @@
 
 If you are planning to use AR technology in your next AIR application, you need to use AIR SDK 30+.
 
-* iOS 9.0+
+* iOS 10.0+
 * Android 19+
 * AIR 30+
 * swf-version 37+
@@ -34,7 +34,6 @@ You can check out the demo project assets [here](https://github.com/myflashlab/A
 <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 <uses-permission android:name="android.permission.ACCESS_GPS" />
 <uses-permission android:name="android.permission.CAMERA" />
-<uses-sdk android:targetSdkVersion="26"/>
 
 <!-- Tell the system this app requires OpenGL ES 2.0. -->
 <uses-feature android:glEsVersion="0x00020000" android:required="true" />
@@ -80,9 +79,9 @@ You can check out the demo project assets [here](https://github.com/myflashlab/A
 
 
 <!-- For iOS -->
-<!--iOS 9.0 or higher can support this ANE-->
+<!--iOS 10.0 or higher can support this ANE-->
 <key>MinimumOSVersion</key>
-<string>9.0</string>
+<string>10.0</string>
 
 <key>NSLocationWhenInUseUsageDescription</key>
 <string>Access to your Geo Data is needed to display augmented reality images on your screen.</string>
